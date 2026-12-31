@@ -1,126 +1,64 @@
 
-Enter file contents here <!DOCTYPE html>
+Enter file contents here 
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HARA MUSIC AI</title>
-  <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      margin: 0; padding: 20px;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      color: #ffffff; min-height: 100vh;
-    }
-    .container {
-      max-width: 600px; margin: 0 auto;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 24px; border-radius: 20px;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    h1 { text-align: center; margin-top: 0; font-size: 28px; letter-spacing: 1px; color: #a78bfa; }
-    p.subtitle { text-align: center; color: #cbd5e1; font-size: 14px; margin-bottom: 24px; }
-    label { display: block; margin-top: 16px; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
-    textarea, select, input[type="file"] {
-      width: 100%; padding: 12px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.8); color: #ffffff; font-size: 16px;
-    }
-    textarea { height: 110px; resize: vertical; }
-    .hidden { display: none; }
-    button {
-      width: 100%; margin-top: 24px; padding: 16px;
-      border: none; border-radius: 14px;
-      background: linear-gradient(90deg, #8b5cf6, #ec4899);
-      color: white; font-size: 18px; font-weight: bold;
-      cursor: pointer;
-    }
-    button:active { opacity: 0.85; }
-    .result-box {
-      margin-top: 24px; padding: 16px; border-radius: 12px;
-      background: rgba(0, 0, 0, 0.4); border: 1px dashed #a78bfa;
-      display: none; line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARA MUSIC AI</title>
+<style>
+body{margin:0;background:#10172a;color:white;font-family:Arial,sans-serif;text-align:center;padding:20px}
+main{max-width:600px;margin:25px auto;background:#1d2942;padding:25px;border-radius:20px}
+h1{color:#65c8ff}
+textarea,select,button{box-sizing:border-box;width:100%;padding:14px;margin:10px 0;border:0;border-radius:10px;font-size:16px}
+textarea{min-height:110px}
+button{background:#168bd2;color:white;font-weight:bold}
+#status{color:#9edcff}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>🎵 HARA MUSIC AI</h1>
-    <p class="subtitle">สตูดิโอแต่งเพลงและสร้างเสียงร้องด้วย AI</p>
+<main>
+<h1>🎵 HARA MUSIC AI</h1>
+<p>สร้างเพลงในแบบของคุณ</p>
 
-    <label for="idea">1. ไอเดียเพลง หรือ เนื้อเพลง</label>
-    <textarea id="idea" placeholder="พิมพ์เรื่องราว ความรู้สึก หรือเนื้อเพลงที่ต้องการที่นี่..."></textarea>
+<h3>ไอเดียเพลง</h3>
+<textarea id="idea" placeholder="เขียนเรื่องราวหรือไอเดียเพลงของคุณ"></textarea>
 
-    <label for="language">2. ภาษาเพลง</label>
-    <select id="language">
-      <option value="ไทย (Thai)">ภาษาไทย</option>
-      <option value="เกาหลี (Korean)">ภาษาเกาหลี (한국어)</option>
-      <option value="อังกฤษ (English)">ภาษาอังกฤษ (English)</option>
-      <option value="ม้ง (Hmong)">ภาษาม้ง (Hmoob)</option>
-      <option value="ญี่ปุ่น (Japanese)">ภาษาญี่ปุ่น (日本語)</option>
-    </select>
+<h3>ภาษาเพลง</h3>
+<select id="language">
+<option>ภาษาไทย</option><option>ภาษาเกาหลี</option>
+<option>ภาษาอังกฤษ</option><option>ภาษาม้ง</option>
+<option>ภาษาญี่ปุ่น</option>
+</select>
 
-    <label for="genre">3. แนวเพลง</label>
-    <select id="genre">
-      <option value="Pop">Pop (ป็อป)</option>
-      <option value="Hip Hop">Hip Hop (ฮิปฮอป)</option>
-      <option value="Rap">Rap (แร็ป)</option>
-      <option value="R&B">R&B (อาร์แอนด์บี)</option>
-      <option value="Ballad">Ballad (เพลงช้าซึ้งๆ)</option>
-    </select>
+<h3>แนวเพลง</h3>
+<select id="genre">
+<option>Pop</option><option>Hip Hop</option>
+<option>Rap</option><option>R&B</option>
+<option>Lo-fi</option><option>Rock</option>
+</select>
 
-    <label for="voiceType">4. เลือกเสียงร้อง</label>
-    <select id="voiceType" onchange="toggleVoiceUpload()">
-      <option value="AI หญิง (นุ่มนวล)">เสียงร้อง AI - ผู้หญิง (นุ่มนวล)</option>
-      <option value="AI ชาย (อบอุ่น)">เสียงร้อง AI - ผู้ชาย (อบอุ่น)</option>
-      <option value="AI แร็ปเปอร์ (ดุดัน)">เสียงร้อง AI - แร็ปเปอร์</option>
-      <option value="custom">ใช้เสียงร้องของตัวเอง (อัปโหลดไฟล์เสียง)</option>
-    </select>
+<h3>เสียงร้อง</h3>
+<select id="voice">
+<option>เสียงร้อง AI</option>
+<option>เสียงร้องของฉัน</option>
+</select>
 
-    <div id="customVoiceBox" class="hidden">
-      <label for="voiceFile">อัปโหลดตัวอย่างเสียงร้องของคุณ (รองรับอนาคต)</label>
-      <input type="file" id="voiceFile" accept="audio/*">
-    </div>
+<button onclick="createSong()">🎧 สร้างเพลง</button>
+<p id="status">พร้อมสำหรับการสร้างเพลง</p>
+</main>
 
-    <button onclick="previewSong()">✨ สร้างตัวอย่างโปรเจกต์เพลง</button>
-
-    <div id="result" class="result-box"></div>
-  </div>
-
-  <script>
-    function toggleVoiceUpload() {
-      const voiceType = document.getElementById('voiceType').value;
-      const uploadBox = document.getElementById('customVoiceBox');
-      if (voiceType === 'custom') {
-        uploadBox.classList.remove('hidden');
-      } else {
-        uploadBox.classList.add('hidden');
-      }
-    }
-
-    function previewSong() {
-      const idea = document.getElementById('idea').value.trim();
-      const lang = document.getElementById('language').value;
-      const genre = document.getElementById('genre').value;
-      const voice = document.getElementById('voiceType').value;
-      const resultBox = document.getElementById('result');
-
-      if (!idea) {
-        alert('กรุณาพิมพ์ไอเดียหรือเนื้อเพลงก่อนนะครับ');
-        return;
-      }
-
-      resultBox.style.display = 'block';
-      resultBox.innerHTML = `
-        <strong>✅ เตรียมข้อมูลเพลงสำเร็จ (โหมดทดสอบ)</strong><br><br>
-        • <b>ภาษา:</b> ${lang}<br>
-        • <b>แนวเพลง:</b> ${genre}<br>
-        • <b>เสียงร้อง:</b> ${voice === 'custom' ? 'เสียงร้องของคุณเอง' : voice}<br>
-        • <b>ไอเดีย/เนื้อร้อง:</b> "${idea}"<br><br>
-        <span style="color: #fbbf24; font-size: 14px;">*ระบบพร้อมสำหรับเชื่อมต่อ AI แต่งเนื้อเพลงและสร้างดนตรีในขั้นตอนถัดไปครับ</span>
-      `;
-    }
-  </script>
+<script>
+function createSong(){
+const idea=document.getElementById('idea').value.trim();
+if(!idea){
+document.getElementById('status').textContent='กรุณาใส่ไอเดียเพลงก่อนครับ';
+return;
+}
+document.getElementById('status').textContent=
+'รับไอเดียเพลงแล้ว! ระบบ AI สร้างเสียงเพลงจริงจะเชื่อมต่อในขั้นตอนถัดไปครับ';
+}
+</script>
 </body>
 </html>
+
